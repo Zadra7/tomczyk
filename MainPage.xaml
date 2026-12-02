@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             WidthRequest="600"
+             HeightRequest="400"
+             Background="Beige"
+             
+            >
+
+    <ScrollView>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="100" />
+            </Grid.RowDefinitions>
+            <HorizontalStackLayout>
+                <Label TextColor="Black">kwota do wymiany</Label>
+                <Entry TextColor="Black"
+                       x:Name="entry"/>
+            </HorizontalStackLayout>
+            <VerticalStackLayout Grid.Row="1">
+                <Label Text="Wybierz walutę"
+                       TextColor="Black"/>
+                <RadioButton Content="Euro" x:Name="euroRB" CheckedChanged="euroRB_CheckedChanged" TextColor="Black"/>
+                <RadioButton Content="Dolar" x:Name="dolarRB" TextColor="Black" CheckedChanged="dolarRB_CheckedChanged"/>
+                <RadioButton Content="Funt" x:Name="funtRB" TextColor="Black" CheckedChanged="funtRB_CheckedChanged"/>
+            </VerticalStackLayout>
+            <Button Text="Przelicz na PLN"
+                    x:Name="przeliczBtn"
+                    IsEnabled="False"
+                    Grid.Row="2"
+                    Clicked="Button_Clicked"/>
+            <Label Text="Kurs:"
+                   Grid.Column="1"
+                   x:Name="kurslbl"
+                   TextColor="Black"/>
+            <Image x:Name="obrazekImg"
+                   Source="waluty.jpg"
+                   Grid.Column="1"
+                   Grid.Row="1"
+                   WidthRequest="100"/>
+            <Entry IsReadOnly="True"
+                   x:Name="WynikEntry"
+                   Grid.Column="1"
+                   Grid.Row="2"
+                   TextColor="Black"/>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
